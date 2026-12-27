@@ -82,11 +82,6 @@ function update() {
     //clear canvas
     context.clearRect(0, 0, board.width, board.height);
 
-    //draw score
-    context.fillStyle = "white";
-    context.font = "20px Arial";
-    context.fillText("Score: " + score, 10, 30);
-
     //apply gravity with a fall speed cap
     velocityY = Math.min(velocityY + gravity, 6);
     bird.y += velocityY;
@@ -120,6 +115,11 @@ function update() {
             gameOver = true;
         }
     }
+
+    //draw score on top of the pipes
+    context.fillStyle = "white";
+    context.font = "20px Arial";
+    context.fillText("Score: " + score, 10, 30);
 
     //clear pipes
     while (pipeArray.length > 0 && pipeArray[0].x < -pipeWidth) {
