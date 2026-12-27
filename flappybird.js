@@ -37,6 +37,7 @@ let startButton;
 let gameRunning = false;
 let gameOver = false;
 let gameStarted = false;
+let paused = false;
 let score = 0;
 let bestScore = Number(localStorage.getItem("bestScore")) || 0;
 let animationId;
@@ -176,8 +177,31 @@ function drawStartScreen() {
     context.textAlign = "left"; //reset for in-game use
 }
 
+//pause and resume
+function setPaused(value) {
+    if (!gameRunning || paused == value) {
+        return;
+    }
+    paused = value;
+    if (paused) {
+        cancelAnimationFrame(animationId);
+        context.fillStyle = "white";
+        context.font = "45px Courier";
+        context.textAlign = "center";
+        context.fillText("Paused", boardWidth / 2, boardHeight / 2);
+        context.textAlign = "left";
+    } else {
+        lastTime = 0; //do not count the time spent paused
+        animationId = requestAnimationFrame(update);
+    }
+}
+
 //jump function
 function jump() {
+    if (paused) {
+        setPaused(false);
+        return;
+    }
     if (!gameStarted || gameOver) {
         startGame();
     }
@@ -256,6 +280,9 @@ document.addEventListener("keydown", function(e) {
         if (!e.repeat) {
             jump();
         }
+    }
+    if (e.code == "KeyP" && !e.repeat) {
+        setPaused(!paused);
     }
 });
 
