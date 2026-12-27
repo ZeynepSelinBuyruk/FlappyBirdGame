@@ -38,6 +38,7 @@ let gameRunning = false;
 let gameOver = false;
 let gameStarted = false;
 let score = 0;
+let animationId;
 
 window.onload = function() {
     board = document.getElementById("board");
@@ -137,7 +138,7 @@ function update() {
         gameOver = true;
     }
 
-    requestAnimationFrame(update);
+    animationId = requestAnimationFrame(update);
 }
 
 //start screen renderer
@@ -177,7 +178,8 @@ function startGame() {
     velocityY = 0;
     gameRunning = true;
     setStartButtonVisible(false);
-    requestAnimationFrame(update);
+    cancelAnimationFrame(animationId); //never run two loops at once
+    animationId = requestAnimationFrame(update);
 }
 
 function setStartButtonVisible(visible, mode = "start") {
