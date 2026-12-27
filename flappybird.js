@@ -38,6 +38,7 @@ let gameRunning = false;
 let gameOver = false;
 let gameStarted = false;
 let score = 0;
+let bestScore = Number(localStorage.getItem("bestScore")) || 0;
 let animationId;
 let lastTime = 0;
 let frameTime = 1000 / 60; //speeds below are per frame at 60 fps
@@ -82,6 +83,7 @@ function update(time) {
         context.fillStyle = "white";
         context.font = "24px Courier";
         context.fillText("Score: " + score, boardWidth / 2, boardHeight / 2);
+        context.fillText("Best: " + bestScore, boardWidth / 2, boardHeight / 2 + 30);
         context.textAlign = "left";
         setStartButtonVisible(true, "gameover");
         return;
@@ -118,6 +120,7 @@ function update(time) {
             pipe.passed = true;
             if (pipe.img == topPipeImg) {
                 score++; //increase score when bird passes a top pipe (every pipe pair)
+                saveBestScore();
             }
         }
 
@@ -150,6 +153,14 @@ function update(time) {
     }
 
     animationId = requestAnimationFrame(update);
+}
+
+//keep the best score for the next visit
+function saveBestScore() {
+    if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("bestScore", bestScore);
+    }
 }
 
 //start screen renderer
