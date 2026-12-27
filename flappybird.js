@@ -39,6 +39,8 @@ let gameOver = false;
 let gameStarted = false;
 let score = 0;
 let animationId;
+let lastTime = 0;
+let frameTime = 1000 / 60; //speeds below are per frame at 60 fps
 
 window.onload = function() {
     board = document.getElementById("board");
@@ -70,7 +72,7 @@ window.onload = function() {
 }
 
 //update function
-function update() {
+function update(time) {
     if (gameOver) {
         //draw game over
         context.fillStyle = "red";
@@ -80,12 +82,16 @@ function update() {
         return;
     }
 
+    //how many 60 fps frames have passed, capped so a slow frame cannot skip a pipe
+    let frames = lastTime ? Math.min((time - lastTime) / frameTime, 3) : 1;
+    lastTime = time;
+
     //clear canvas
     context.clearRect(0, 0, board.width, board.height);
 
     //apply gravity with a fall speed cap
-    velocityY = Math.min(velocityY + gravity, 6);
-    bird.y += velocityY;
+    velocityY = Math.min(velocityY + gravity * frames, 6);
+    bird.y += velocityY * frames;
 
     //draw bird
     context.drawImage(birdImg, bird.x, bird.y, bird.width, bird.height);
@@ -100,7 +106,7 @@ function update() {
     //pipes
     for (let i = 0; i < pipeArray.length; i++) {
         let pipe = pipeArray[i];
-        pipe.x += -1.1; //slower pipe movement
+        pipe.x += -1.1 * frames; //slower pipe movement
         context.drawImage(pipe.img, pipe.x, pipe.y, pipe.width, pipe.height);
 
         if (!pipe.passed && bird.x > pipe.x + pipe.width) {
@@ -176,6 +182,7 @@ function startGame() {
     bird.x = birdX;
     bird.y = birdY;
     velocityY = 0;
+    lastTime = 0;
     gameRunning = true;
     setStartButtonVisible(false);
     cancelAnimationFrame(animationId); //never run two loops at once
