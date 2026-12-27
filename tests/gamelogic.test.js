@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { detectCollision, hasPassed, isOutOfBounds } = require("../gamelogic.js");
+const { detectCollision, hasPassed, isOutOfBounds, pipeSpeed, pipeGap } = require("../gamelogic.js");
 
 const pipe = { x: 100, y: 0, width: 64, height: 200, passed: false };
 
@@ -34,4 +34,11 @@ test("top and bottom of the board end the game", () => {
     assert.equal(isOutOfBounds(birdAt(0, 0), 640), true);
     assert.equal(isOutOfBounds(birdAt(0, 616), 640), true);
     assert.equal(isOutOfBounds(birdAt(0, 300), 640), false);
+});
+
+test("the game gets harder with the score, up to a limit", () => {
+    assert.ok(pipeSpeed(10) > pipeSpeed(0));
+    assert.ok(pipeGap(10, 640) < pipeGap(0, 640));
+    assert.equal(pipeSpeed(1000), 2.2);
+    assert.equal(pipeGap(1000, 640), 640 * 0.33);
 });

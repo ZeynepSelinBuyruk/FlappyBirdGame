@@ -114,7 +114,7 @@ function update(time) {
     //pipes
     for (let i = 0; i < pipeArray.length; i++) {
         let pipe = pipeArray[i];
-        pipe.x += -1.1 * frames; //slower pipe movement
+        pipe.x -= pipeSpeed(score) * frames;
         context.drawImage(pipe.img, pipe.x, pipe.y, pipe.width, pipe.height);
 
         if (hasPassed(bird, pipe)) {
@@ -243,7 +243,7 @@ function setStartButtonVisible(visible, mode = "start") {
 //pipe functions
 function createPipe() {
     let randomPipeY = pipeY - pipeHeight / 4 - Math.random() * (pipeHeight / 2);
-    let openingSpace = boardHeight * 0.48; //much wider gap between pipes
+    let openingSpace = pipeGap(score, boardHeight);
 
     let topPipe = {
         img: topPipeImg,
