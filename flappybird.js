@@ -76,8 +76,13 @@ function update(time) {
     if (gameOver) {
         //draw game over
         context.fillStyle = "red";
+        context.textAlign = "center";
         context.font = "45px Courier";
-        context.fillText("Game Over", boardWidth / 2 - 100, boardHeight / 2);
+        context.fillText("Game Over", boardWidth / 2, boardHeight / 2 - 40);
+        context.fillStyle = "white";
+        context.font = "24px Courier";
+        context.fillText("Score: " + score, boardWidth / 2, boardHeight / 2);
+        context.textAlign = "left";
         setStartButtonVisible(true, "gameover");
         return;
     }
