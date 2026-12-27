@@ -117,7 +117,7 @@ function update(time) {
         pipe.x += -1.1 * frames; //slower pipe movement
         context.drawImage(pipe.img, pipe.x, pipe.y, pipe.width, pipe.height);
 
-        if (!pipe.passed && bird.x > pipe.x + pipe.width) {
+        if (hasPassed(bird, pipe)) {
             pipe.passed = true;
             if (pipe.img == topPipeImg) {
                 score++; //increase score when bird passes a top pipe (every pipe pair)
@@ -148,7 +148,7 @@ function update(time) {
     }
 
     //check boundaries
-    if (bird.y + bird.height >= boardHeight || bird.y <= 0) {
+    if (isOutOfBounds(bird, boardHeight)) {
         gameRunning = false;
         gameOver = true;
     }
@@ -264,13 +264,6 @@ function createPipe() {
         passed: false
     }
     pipeArray.push(bottomPipe);
-}
-
-function detectCollision(a, b) {
-    return a.x < b.x + b.width &&
-           a.x + a.width > b.x &&
-           a.y < b.y + b.height &&
-           a.y + a.height > b.y;
 }
 
 //event listeners
