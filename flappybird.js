@@ -286,6 +286,13 @@ document.addEventListener("keydown", function(e) {
     }
 });
 
+//pause when the player switches to another tab
+document.addEventListener("visibilitychange", function() {
+    if (document.hidden) {
+        setPaused(true);
+    }
+});
+
 //pointerdown covers mouse and touch, and reacts sooner than click
 document.addEventListener("pointerdown", function(e) {
     if (e.target != startButton) {
