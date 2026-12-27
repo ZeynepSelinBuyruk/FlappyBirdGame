@@ -227,7 +227,10 @@ function detectCollision(a, b) {
 //event listeners
 document.addEventListener("keydown", function(e) {
     if (e.code == "Space") {
-        jump();
+        e.preventDefault(); //no page scroll, and no extra click on a focused start button
+        if (!e.repeat) {
+            jump();
+        }
     }
 });
 
