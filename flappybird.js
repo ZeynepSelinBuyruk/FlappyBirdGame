@@ -259,7 +259,10 @@ document.addEventListener("keydown", function(e) {
     }
 });
 
-document.addEventListener("click", function() {
-    jump();
+//pointerdown covers mouse and touch, and reacts sooner than click
+document.addEventListener("pointerdown", function(e) {
+    if (e.target != startButton) {
+        jump();
+    }
 });
 

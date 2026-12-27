@@ -14,6 +14,7 @@ body {
 }
 
 #board {
+   touch-action: none;
    background-image: url("flappybirdbg.png");
 }
 
