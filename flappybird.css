@@ -39,6 +39,23 @@ body {
    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
 }
 
+#pause-button {
+   display: none;
+   position: absolute;
+   right: 10px;
+   top: 10px;
+   width: 44px;
+   height: 44px;
+   font-size: 18px;
+   font-weight: bold;
+   color: #ffffff;
+   background: rgba(15, 23, 42, 0.6);
+   border: none;
+   border-radius: 12px;
+   cursor: pointer;
+   touch-action: manipulation;
+}
+
 #start-button:hover {
    background: #16a34a;
 }

@@ -32,6 +32,7 @@ let pipeY = 0;
 let topPipeImg;
 let bottomPipeImg;
 let startButton;
+let pauseButton;
 
 //game loop
 let gameRunning = false;
@@ -50,6 +51,7 @@ window.onload = function() {
     board.height = boardHeight;
     context = board.getContext("2d");
     startButton = document.getElementById("start-button");
+    pauseButton = document.getElementById("pause-button");
 
     //load image
     birdImg = new Image();
@@ -70,6 +72,11 @@ window.onload = function() {
     startButton.addEventListener("click", function(e) {
         e.stopPropagation();
         jump();
+    });
+
+    pauseButton.addEventListener("click", function() {
+        setPaused(!paused);
+        pauseButton.blur(); //so that space makes the bird jump again
     });
 }
 
@@ -183,6 +190,8 @@ function setPaused(value) {
         return;
     }
     paused = value;
+    pauseButton.textContent = paused ? "▶" : "II";
+    pauseButton.setAttribute("aria-label", paused ? "Resume" : "Pause");
     if (paused) {
         cancelAnimationFrame(animationId);
         context.fillStyle = "white";
@@ -231,6 +240,7 @@ function startGame() {
 
 function setStartButtonVisible(visible, mode = "start") {
     if (!startButton) return;
+    pauseButton.style.display = visible ? "none" : "block"; //only during a game
     if (!visible) {
         startButton.style.display = "none";
         return;
@@ -288,7 +298,7 @@ document.addEventListener("visibilitychange", function() {
 
 //pointerdown covers mouse and touch, and reacts sooner than click
 document.addEventListener("pointerdown", function(e) {
-    if (e.target != startButton) {
+    if (e.target != startButton && e.target != pauseButton) {
         jump();
     }
 });

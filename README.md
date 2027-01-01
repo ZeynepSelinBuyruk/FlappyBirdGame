@@ -7,7 +7,7 @@ A simple Flappy Bird clone built with HTML, CSS, and JavaScript.
 ## How to Play
 
 - Press the spacebar, click or tap to make the bird flap and avoid the pipes.
-- Press P to pause. The game also pauses when you switch to another tab.
+- Press P or the button in the top right corner to pause. The game also pauses when you switch to another tab.
 - Try to get the highest score possible!
 
 ## How to Run
