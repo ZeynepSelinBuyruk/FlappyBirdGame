@@ -32,6 +32,8 @@ The collision, scoring and difficulty rules are in `gamelogic.js`. With Node.js 
 node --test
 ```
 
+They also run on GitHub after every push.
+
 ## Technologies Used
 
 - HTML5
